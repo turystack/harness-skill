@@ -1,0 +1,62 @@
+flowchart TD
+  S([Request, or marks on the bar]) --> Q{What changes?<br/>the first message says it<br/>and the person corrects}
+
+  N[Prototype · documents<br/>· system that already exists] --> W[Write the docs that are missing<br/>the person corrects them]
+  W --> Z
+
+  Q -- the product --> Z{New project or feature,<br/>or reaches far?}
+  Z -- no, it is small --> D
+  Z -- yes --> M{How to take part?<br/>the agent recommends<br/>the person picks, once}
+  Q -- only the look or the words --> V[Finisher changes it<br/>on the screen]
+  Q -- only the code --> C[The agent of the area fixes it<br/>with the test or the measure that proves it]
+  Q -. audit or review .-> A([Answer: what differs])
+
+  M -- building together --> K1[Architect · discovery<br/>problem · cases · requirements<br/>three questions at a time]
+  M -- only talk --> K2[Architect · discovery<br/>problem · cases · requirements<br/>three questions at a time]
+
+  K1 --> D[Docs · contract · mocked screen<br/>change together in the conversation<br/>parts 1 and 2]
+  D --> B{The person on the bar<br/>screen · test cases · deliveries<br/>one yes}
+  B -- mark · wrong · missing --> D
+  B -- right, a small change --> T[One flat task<br/>the agent of the area]
+  K2 --> Y{One message<br/>requirements · test cases · deliveries<br/>one yes}
+
+  subgraph X[One delivery · one task, up to five parts · two main agents]
+    P1[1 Contract<br/>Framer]
+    P2[2 Frontend without contract<br/>Finisher]
+    P3[3 Backend and its API E2E<br/>Framer]
+    P4[4 Frontend<br/>Finisher]
+    P5[5 Screen E2E<br/>Commissioner]
+    P1 --> P3
+    P1 --> P4
+    P2 --> P4
+    P3 --> P5
+    P4 --> P5
+  end
+
+  Y -- yes --> P1
+  Y -- yes --> P2
+  B -- right --> P3
+  B -- right --> P4
+  P5 --> G[The whole ladder, once]
+  T --> G
+
+  V --> VB{The person checks<br/>on the bar}
+  VB -- again --> V
+  VB -- approved --> G
+  C --> G
+
+  G --> R[Certifier · code review<br/>once per delivery · clean context]
+  R -- finding proved --> O[The agent of the part fixes it<br/>only the fix is read again]
+  O --> R
+  R -- clean --> E([Delivered])
+  R -- clean, only talk --> U{The person validates<br/>the screen}
+  U -- mark --> O
+  U -- right --> E
+  E -. a mistake a machine can see .-> L[A new gate<br/>otherwise a short law]
+
+  classDef human stroke:#f59e0b,stroke-width:2px
+  classDef design stroke:#3b82f6,stroke-width:2px
+  classDef build stroke:#10b981,stroke-width:2px
+  class Q,Z,M,B,Y,VB,U human
+  class W,K1,K2,D design
+  class P1,P2,P3,P4,P5,T,G,V,C,R,O build

@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Turystack — the flow</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --ink: #14181d; --soft: #454f5c; --faint: #6d7783;
+    --paper: #f5f6f4; --surface: #ffffff; --rule: #d9dde2;
+    --person: #9a6b12; --person-soft: #f7eedb;
+    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ink: #e7eaee; --soft: #a7b0bb; --faint: #7b8592;
+      --paper: #11141a; --surface: #181c23; --rule: #2a303a;
+      --person: #d8a94a; --person-soft: #2a2114;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.55 var(--sans); }
+  main { max-width: 64rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  h1 { font-size: 2rem; line-height: 1.15; margin: 0 0 .5rem; }
+  h2 { font-size: 1.3rem; margin: 2.75rem 0 .75rem; }
+  h3 { font-size: 1rem; margin: 0 0 .35rem; }
+  p { margin: 0 0 .75rem; }
+  .lede { color: var(--soft); max-width: 42rem; }
+  .paths { display: grid; gap: .75rem; }
+  @media (min-width: 46rem) { .paths { grid-template-columns: repeat(3, 1fr); } }
+  .card { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 1rem; }
+  .card p { font-size: .92rem; color: var(--soft); }
+  .card p:last-child { margin: 0; }
+  .card q { color: var(--ink); }
+  .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; background: var(--surface); font-size: .92rem; }
+  th, td { text-align: left; vertical-align: top; padding: .6rem .7rem; border-bottom: 1px solid var(--rule); }
+  th { color: var(--faint); font-weight: 600; font-size: .82rem; }
+  td:first-child { font-weight: 600; min-width: 8.5rem; }
+  .you { background: var(--person-soft); }
+  .you td:first-child { color: var(--person); }
+  code { font-family: var(--mono); font-size: .85em; }
+  pre.mermaid { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 1rem; margin: 0; overflow-x: auto; font: .8rem/1.5 var(--mono); }
+</style>
+</head>
+<body>
+<main>
+  <h1>How a change gets made</h1>
+  <p class="lede">
+    Everything starts with one question: what changes? The answer is the path,
+    said in the first message, and you can correct it.
+  </p>
+
+  <div class="paths">
+    <div class="card">
+      <h3>The product</h3>
+      <p><q>Charge for a second delivery.</q></p>
+      <p>A rule, a screen, a field, who may do what. For a feature you choose, once, how to take part.</p>
+    </div>
+    <div class="card">
+      <h3>Only the look or the words</h3>
+      <p><q>This button should be blue.</q></p>
+      <p>It is changed on the screen itself, and you check it there.</p>
+    </div>
+    <div class="card">
+      <h3>Only the code</h3>
+      <p><q>The free plan accepts a sixth order.</q></p>
+      <p>It is fixed with the test that failed, or the measure that was slow, now showing the difference.</p>
+    </div>
+  </div>
+
+  <h2>When the product changes</h2>
+  <p>The rows in colour are yours. The others happen without you.</p>
+  <div class="scroll">
+  <table>
+    <tr><th>Step</th><th>What happens</th><th>What holds it</th></tr>
+    <tr class="you"><td>Choose how</td><td><strong>Building together:</strong> the contract and the screen are born in the conversation, and you validate them before the backend. <strong>Only talk:</strong> you decide the requirements and see the screen ready at the end. The agent recommends one.</td><td>Kept on each delivery: <code>gate:delivery-parts</code></td></tr>
+    <tr class="you"><td>Understand</td><td>With Architect. For a new feature, or a change that reaches far: what the problem is, why it happens, and the cases that usually appear only in the code. At most three questions at a time, and a suggestion of how the screens start.</td><td>The rules it decides go to the docs, each with its id</td></tr>
+    <tr class="you"><td>Decide</td><td>Questions come together, each with a recommended answer. A “yes” accepts it.</td><td>What nobody decided stays marked in the docs, never guessed</td></tr>
+    <tr class="you"><td>Say yes, once</td><td>One message: the requirements, the test cases and the deliveries in order. Building together, it comes after you used the screen on made-up data, marked it and answered its cases on the bar.</td><td><code>gate:plan-approved</code> · <code>gate:cases-approved</code></td></tr>
+    <tr><td>Build</td><td>Each delivery has up to five parts: contract, frontend without contract, backend, frontend, E2E of the screens. The contract comes first and alone. Framer leads the backend and Finisher the screens, side by side.</td><td>Each part opens on the green gates of the one before: <code>gate:delivery-parts</code></td></tr>
+    <tr><td>Review</td><td>Certifier, who did not write it, reads the whole delivery once, and reports only what can be shown to go wrong.</td><td><code>gate:delivery-reviewed</code></td></tr>
+    <tr class="you"><td>See it</td><td>Only talk: you validate the screen now, running on the real API, and read what the agent decided on the way.</td><td>No delivery ends without it: <code>gate:plan-approved</code></td></tr>
+  </table>
+  </div>
+
+  <h2>Who does it</h2>
+  <p>You talk to Foreman. A feature uses two main agents, a small change only the agent of its area.</p>
+  <div class="scroll">
+  <table>
+    <tr><th>Agent</th><th>Part</th></tr>
+    <tr><td>Foreman</td><td>The session. Talks to you, hands out the work, sends each failure to its owner. Writes no code.</td></tr>
+    <tr><td>Architect</td><td>Product: the idea, the requirements, the open decisions, each with a recommendation.</td></tr>
+    <tr><td>Framer</td><td>Leads the contract and the backend</td></tr>
+    <tr><td>Finisher</td><td>Leads the screens</td></tr>
+    <tr><td>Commissioner</td><td>E2E of the screens</td></tr>
+    <tr><td>Mason, Plumber, Inspector, Surveyor</td><td>Data, routes and events, security, contract. They work apart only if you accept more agents.</td></tr>
+    <tr><td>Certifier</td><td>The closing review. Never who built it.</td></tr>
+  </table>
+  </div>
+
+  <h2>Where to look</h2>
+  <div class="scroll">
+  <table>
+    <tr><td>What the product does</td><td><code>blueprint/</code>, Docs</td></tr>
+    <tr><td>What is planned and done</td><td><code>blueprint/</code>, Board, each done task with its report and its review</td></tr>
+    <tr><td>Marks and test cases</td><td>the bar on each screen, in development; saved in <code>.review/</code></td></tr>
+    <tr><td>Who is working now, and on what</td><td><code>turystack-proof status</code></td></tr>
+    <tr><td>What is waiting</td><td><code>turystack-proof next</code></td></tr>
+  </table>
+  </div>
+
+  <h2>The whole flow</h2>
+  <pre class="mermaid">
+flowchart TD
+  S([Request, or marks on the bar]) --> Q{What changes?<br/>the first message says it<br/>and the person corrects}
+
+  N[Prototype · documents<br/>· system that already exists] --> W[Write the docs that are missing<br/>the person corrects them]
+  W --> Z
+
+  Q -- the product --> Z{New project or feature,<br/>or reaches far?}
+  Z -- no, it is small --> D
+  Z -- yes --> M{How to take part?<br/>the agent recommends<br/>the person picks, once}
+  Q -- only the look or the words --> V[Finisher changes it<br/>on the screen]
+  Q -- only the code --> C[The agent of the area fixes it<br/>with the test or the measure that proves it]
+  Q -. audit or review .-> A([Answer: what differs])
+
+  M -- building together --> K1[Architect · discovery<br/>problem · cases · requirements<br/>three questions at a time]
+  M -- only talk --> K2[Architect · discovery<br/>problem · cases · requirements<br/>three questions at a time]
+
+  K1 --> D[Docs · contract · mocked screen<br/>change together in the conversation<br/>parts 1 and 2]
+  D --> B{The person on the bar<br/>screen · test cases · deliveries<br/>one yes}
+  B -- mark · wrong · missing --> D
+  B -- right, a small change --> T[One flat task<br/>the agent of the area]
+  K2 --> Y{One message<br/>requirements · test cases · deliveries<br/>one yes}
+
+  subgraph X[One delivery · one task, up to five parts · two main agents]
+    P1[1 Contract<br/>Framer]
+    P2[2 Frontend without contract<br/>Finisher]
+    P3[3 Backend and its API E2E<br/>Framer]
+    P4[4 Frontend<br/>Finisher]
+    P5[5 Screen E2E<br/>Commissioner]
+    P1 --> P3
+    P1 --> P4
+    P2 --> P4
+    P3 --> P5
+    P4 --> P5
+  end
+
+  Y -- yes --> P1
+  Y -- yes --> P2
+  B -- right --> P3
+  B -- right --> P4
+  P5 --> G[The whole ladder, once]
+  T --> G
+
+  V --> VB{The person checks<br/>on the bar}
+  VB -- again --> V
+  VB -- approved --> G
+  C --> G
+
+  G --> R[Certifier · code review<br/>once per delivery · clean context]
+  R -- finding proved --> O[The agent of the part fixes it<br/>only the fix is read again]
+  O --> R
+  R -- clean --> E([Delivered])
+  R -- clean, only talk --> U{The person validates<br/>the screen}
+  U -- mark --> O
+  U -- right --> E
+  E -. a mistake a machine can see .-> L[A new gate<br/>otherwise a short law]
+
+  classDef human stroke:#f59e0b,stroke-width:2px
+  classDef design stroke:#3b82f6,stroke-width:2px
+  classDef build stroke:#10b981,stroke-width:2px
+  class Q,Z,M,B,Y,VB,U human
+  class W,K1,K2,D design
+  class P1,P2,P3,P4,P5,T,G,V,C,R,O build
+  </pre>
+</main>
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs'
+
+  mermaid.initialize({ startOnLoad: true, securityLevel: 'strict', theme: matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default' })
+</script>
+</body>
+</html>
