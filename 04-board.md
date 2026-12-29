@@ -14,8 +14,8 @@ approves it once. What the project already says is pointed at, never copied.
 | ID | Law | Class | Gate |
 |---|---|---|---|
 | HRN-16 | The tasks are derived in one pass from the docs' ids and the cases, and from the validated screen when there is one, and derived again when one of them changes, showing the difference first. No task is improvised. | constitutional | `manual` |
-| HRN-60 | The pictures of a proof, in `evidence/` and `.board/evidence/`, are not versioned: they stay on the disk of who took them, `.gitignore` names both folders, and the record names each file. A working list — `COVERAGE.md`, `COBERTURA.md`, `FORA.md` — is not versioned either; what has to last goes to the docs or the board. | constitutional | `gate:proof-not-versioned` |
-| BRD-1 | The board is `.board`, at the root of the repository and in git, its captures aside (`HRN-60`): `board.json`, whose `project` is the root `package.json`'s `name`, and one `tasks/T-n.json` per task, named after its id. It changes only through the harness, never by hand. The Board page reads it and stores nothing. | constitutional | `gate:task-shape` |
+| HRN-60 | The pictures of a proof are versioned with their task, in `.board/evidence/T-n/`: whoever opens the board after the merge sees them. No `evidence/` at the root is versioned: no task shows it. A working list — `COVERAGE.md`, `COBERTURA.md`, `FORA.md` — is not versioned either; what has to last goes to the docs or the board. | constitutional | `gate:proof-not-versioned` |
+| BRD-1 | The board is `.board`, at the root of the repository and in git, its captures included (`HRN-60`): `board.json`, whose `project` is the root `package.json`'s `name`, and one `tasks/T-n.json` per task, named after its id. It changes only through the harness, never by hand. The Board page reads it and stores nothing. | constitutional | `gate:task-shape` |
 | BRD-2 | Every task covers rule and criterion ids the docs declares, and every id the docs declares is covered by a task that is not superseded. | constitutional | `gate:board-covers-spec` · `gate:task-shape` |
 | BRD-3 | A task is `done` when it has a delivery whose report exists under `reports/T-n/` and is its own. Only a `done` task has deliveries, none dated before the work started. | constitutional | `gate:board-report-linked` |
 | BRD-4 | Every id a task covers is in its delivery report, beside the test that proved it. | constitutional | `gate:rule-id-coverage` |
@@ -34,7 +34,7 @@ approves it once. What the project already says is pointed at, never copied.
 .board/
 ├── board.json         { "schema": "turystack.board/3", "project": "<name>" }
 ├── tasks/T-<n>.json   one task per file, named after its id
-├── evidence/T-<n>/    screenshots, videos and gifs of the result, out of git (HRN-60)
+├── evidence/T-<n>/    screenshots, videos and gifs of the result, in git (HRN-60)
 └── reports/T-<n>/     the delivery's report, and <part>.json for each part
 ```
 
@@ -168,13 +168,8 @@ reads. Put first what is most likely to be wrong.
   it. A task is delivered with every case `passed`.
 - `evidence` shows the result: `kind` is `image`, `video` or `gif`, `file` is in
   `evidence/T-n/`, `caption` is a few words. A video or a gif has a `poster`, the
-  still for who asks for less motion. Keep each file under 1 MB. The files stay on
-  the disk and out of git (`HRN-60`); the entry is what the repository keeps:
-
-  ```gitignore
-  /evidence/
-  /.board/evidence/
-  ```
+  still for who asks for less motion. Keep each file under 1 MB. The files go in
+  the same pull request as the task (`HRN-60`).
 - `level` is `unit`, `database`, `component` or `e2e`: the cheapest that proves it
   (`turystack-architecture-pattern` › `ARC-TST-9`). A refusal by a rule is `unit`, a race or
   a filter is `database`, a state of the screen is `component`; `e2e` is left for
