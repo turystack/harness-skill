@@ -158,6 +158,7 @@ name is `@turystack/<library>`.
 | The need | Library | Level | Not it, or start here | Needs |
 |---|---|---|---|---|
 | Every native app, in development | `native-reviewer` — The bar a person uses to mark a screen of the app and answer its test cases | always | A web app: react-reviewer. Production: a release build has none of it | iOS 18 or Android 10, on a simulator, an emulator or an Android phone on the cable |
+| The product has an app for iPhone or Android | `native-config` — Generates, checks, builds and runs the native apps from one config file | when needed | Scripts of the project's own for Xcode, icons and environments | native-molda and native-i18n; Xcode for iOS, the Android SDK for Android |
 | The product has an app for iPhone or Android: it comes with native-ui | `native-i18n` — The words of the native components and of the library errors | when needed | Importing it by hand | Nothing |
 | An iPhone or Android app calls our API | `native-molda` — Generates from the contract the client, the types and the rules of the app | when needed | An app that does not call our API | The generated contract of the API |
 | The product has an app for iPhone or Android | `native-testing` — Tests of a screen, and end to end on the device | when needed | A web app: react-testing | A simulator or an emulator, and Maestro |
