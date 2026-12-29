@@ -82,7 +82,8 @@ component tests. The browser, the simulator and the emulator belong to part 5,
 opened once, when the code of every screen it validates is written (`HRN-18`).
 
 It reads only the part's side of the tree, so the code the other agent is writing
-does not hold it. The whole ladder runs once, on the finished delivery.
+does not hold it. On the finished delivery every rung runs once, on what
+the delivery changed and what depends on it (`turystack-proof-mode` › `DLV-6`).
 
 A task covers as many ids as it proves, written one by one or as a range,
 `"SALES-1..SALES-24"`. A system built before its board, or a module delivered

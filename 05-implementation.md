@@ -3,8 +3,8 @@
 **Concept.** What gets built here was already decided; what is left is making it
 true. A delivery goes part by part, the contract first and alone, each on the
 green gates of the one before, with one agent on the backend and one on the
-screens. When the whole ladder is
-green, Certifier, who did not write it, reviews the delivery once.
+screens. When every rung is
+green on what the delivery changed, Certifier, who did not write it, reviews the delivery once.
 
 **Rules defined here:** `HRN-18` · `HRN-19` · `HRN-27` · `HRN-29` · `HRN-30` ·
 `HRN-33` · `HRN-34` · `HRN-43` · `HRN-51` · `HRN-58` · `HRN-59` — the law is the
@@ -130,7 +130,7 @@ A phase the impact implies and that has nothing to do is `n/a`, with the reason
 | Agents | Architect, then Framer and Finisher side by side, then Commissioner; a flat task, the one of the area | Finisher | the one of the area |
 | Proof | the task's cases, the report | a capture before and after, the person's check on the bar | the test that failed and now passes, or the measure before and after |
 | Record | the task on the board | the mark, `approved` | the test, naming the id it restores |
-| Gates | those of each part, then the whole ladder, once | format to test, on what was touched | format to coverage, and e2e when it touches a route or a handler |
+| Gates | those of each part, then every rung once, on what the delivery changed | format to test, on what was touched | format to coverage, and e2e when it touches a route or a handler, on what was touched |
 | Review | Certifier, once | Certifier, once | Certifier, once |
 
 ## A need in the middle of the work
@@ -153,8 +153,10 @@ docs, the case or the cut is wrong; a fourth attempt does not find out which.
 
 ## Closing a delivery
 
-1. **The gates**, the whole ladder, once, when every part is `done`:
-   `turystack-proof run --task T-12`.
+1. **The gates**, every rung once, when every part is `done`, on what the
+   delivery changed and what depends on it: `turystack-proof run --task T-12`. No
+   agent runs the whole project, not even here: that is the pipeline's, at night
+   (`turystack-proof-mode` › `DLV-6`).
 2. **The review.** Certifier: a fresh agent with `turystack-code-review`, the branch and
    the docs pages. It decides how deep to go by size and risk. Its JSON is saved
    as `reports/T-12/review.json`, and the text is shown to the person.

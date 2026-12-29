@@ -64,7 +64,7 @@ flowchart TD
   Y -- yes --> P2
   B -- right --> P3
   B -- right --> P4
-  P5 --> G[The whole ladder, once]
+  P5 --> G[Every rung, once<br/>only on what changed<br/>and what depends on it]
   T --> G
 
   V --> VB{The person checks<br/>on the bar}
