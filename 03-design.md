@@ -18,7 +18,7 @@ built is `turystack-architecture-pattern` › `ARC-CTR-9`; how a screen is compo
 | HRN-6 | *Building together*, and a small change: docs, contract and mocked screen in the conversation, the person's validation, the frozen contract, the rest. *Only talk*: docs in the conversation, the one yes, every part, the person's validation. Nothing of a later step is written to get ahead. | constitutional | `manual` |
 | HRN-36 | What the feature has decides how much of this applies: with a screen, all of it; an endpoint and no screen, docs and contract; a worker or an internal rule, docs alone, and the entity schema it needs is ordinary work. | constitutional | `manual` |
 | HRN-37 | The docs, the contract, the mocks and the screens change in the same turn. Views that disagree validate nothing. | constitutional | `manual` |
-| HRN-57 | In *only talk* the conversation ends in one message: the requirements, the test cases and the deliveries, for one yes. After it nothing is asked: the agent designs by `turystack-ux-pattern`, opens the skills of each part, repeats the patterns the project already has, and lists at the end what it decided. | constitutional | `manual` |
+| HRN-57 | In *only talk* the conversation ends in one message: the requirements, the test cases and the deliveries, for one yes; a question still open sits on the case it changes, with both results. After it nothing is asked: the agent designs by `turystack-ux-pattern`, opens the skills of each part, repeats the patterns the project already has, and lists at the end what it decided. | constitutional | `manual` |
 | HRN-46 | Every action the feature brings is walked through its anatomy — permission, states, provider, event, consumers, impact, screen — each item proposed with the standard as its answer. The person refuses what they do not want; nobody has to remember one. | constitutional | `manual` |
 | HRN-22 | The test cases are written before any backend: one situation and one result each, from the docs, never from the code. *Building together*: in `.review/cases/<feature>.json`, when the screen exists; one with a choice in it is a `decision`, and what every screen does is a `default`, read and not asked. *Only talk*: on the task, by their text, and the one yes answers them. | constitutional | `manual` |
 | HRN-38 | A person validates by using the running screen, on the bar: they mark what is wrong and, in *building together*, answer every `decision` right or wrong, or add the one that is missing. A capture, a description or an agent's word is not a validation, and no agent writes `right`. | constitutional | `manual` |
@@ -77,6 +77,12 @@ project decision (`D-n`) that settles it is cited instead of asked:
 | Blocked by | `guarded` when a rule can refuse it, `none` when only permission can (`turystack-backend-pattern` › `ENT-9`) |
 | Screen | where it is offered, what the confirmation shows, the reason when it is blocked |
 
+**A lock over many actions** — the company is suspended, the terms were not
+accepted — is not an item of each. It is one rule, of the domain that owns the fact,
+written on that domain's page and enforced once: in the access guard when it holds
+for a whole audience (`turystack-backend-pattern` › `CTL-18`). In *Blocked by*, each
+action only cites its id, and the exceptions are listed on the rule.
+
 A refused item is a decision too: "sem e-mail" goes to the action's *Efeitos*,
 with the reason (`turystack-blueprint` › `DOC-15`).
 
@@ -96,8 +102,20 @@ Entregas, nesta ordem
   T-12  Cancelar um pedido pago   contrato, tela, backend, E2E
   T-13  Estornar o valor pago     contrato, backend
 
+Falta uma resposta sua, e ela muda o caso 4
+  4. pedido pago com cupom, cancelo → o cupom volta a valer
+     Se não: o cupom fica usado, e a SALES-8 (nova) diz isso.
+     → Recomendo que volte: quem cancelou não usou o desconto.
+
 Recomendo começar pela T-12: o estorno depende dela. Posso ir até o fim?
+"Sim" aceita também o caso 4 como está.
 ```
+
+The case with the question is written by the recommendation, so the yes covers it;
+the other answer changes that case, its requirement and nothing else, and only those
+come back. A question that would change the deliveries is not left for here: it
+is asked in a round before. When each id is written on its page:
+`turystack-product-discovery` › `DSC-13`.
 
 The yes goes to `approvedBy` and `approvedAt` of every delivery in it. A
 correction changes the message, not the mode. At the end the person gets the

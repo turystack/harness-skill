@@ -11,7 +11,7 @@ person corrects a wrong one while it still costs nothing.
 
 | ID | Law | Class | Gate |
 |---|---|---|---|
-| HRN-52 | Every request takes one of three paths, by what it changes: the product, only the look or the words, or only the code. The first message says which one and why; the person corrects it. When a change on one of the last two turns out to change the product, it stops and moves to the first. | constitutional | `manual` |
+| HRN-52 | Every request takes one of three paths, by what it changes: the product, only the look or the words, or only the code. The first message says which one and why; the person corrects it. A request with more than one is split, each part on its own path. When a change on one of the last two turns out to change the product, it stops and moves to the first. | constitutional | `manual` |
 | HRN-55 | On the path of the product, a new product or feature, or a change of medium or large reach, opens `turystack-product-discovery` before the docs, the contract and the screen; the size is decided there, by what the change reaches, and the task keeps it with the row the discovery wrote (`BRD-12`). A small one goes straight on, and the first message says so. | constitutional | `manual` |
 | HRN-56 | A conversation about a feature starts with the mode, *building together* or *only talk*: the person picks it once, with the agent's recommendation and its reason, and it holds for every delivery of the feature. A small change has no mode. | constitutional | `manual` |
 | HRN-1 | No implementation of the product starts before its docs answers what the task touches and its board exists. A project with neither has a step before the path, never an exception to it. | constitutional | `gate:bootstrap-complete` · `manual` |
@@ -54,6 +54,9 @@ Escrevo o teste que falha, corrijo e mostro ele passando.
   when the glossary changes with it, it is the product.
 - **A look can be the theme.** A colour asked for one button that belongs to every
   button is a change of the theme, once.
+- **A defect and a new rule together.** "It charged twice, and it should also give
+  a discount": two lines in the first message, the fix on the path of the code and
+  the discount on the product's. The fix never waits for the rule.
 - **A defect with no rule.** "It should not let me" and the docs says nothing:
   ask, write the answer in the docs with its id, and only then fix (`HRN-21`).
 - **No task on the board** for the last two paths. The test, the measure or the
