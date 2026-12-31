@@ -18,7 +18,7 @@ built is `turystack-architecture-pattern` › `ARC-CTR-9`; how a screen is compo
 | HRN-6 | *Building together*, and a small change: docs, contract and mocked screen in the conversation, the person's validation, the frozen contract, the rest. *Only talk*: docs in the conversation, the one yes, every part, the person's validation. Nothing of a later step is written to get ahead. | constitutional | `manual` |
 | HRN-36 | What the feature has decides how much of this applies: with a screen, all of it; an endpoint and no screen, docs and contract; a worker or an internal rule, docs alone, and the entity schema it needs is ordinary work. | constitutional | `manual` |
 | HRN-37 | The docs, the contract, the mocks and the screens change in the same turn. Views that disagree validate nothing. | constitutional | `manual` |
-| HRN-57 | In *only talk* the conversation ends in one message: the requirements, the test cases and the deliveries, for one yes; a question still open sits on the case it changes, with both results. After it nothing is asked: the agent designs by `turystack-ux-pattern`, opens the skills of each part, repeats the patterns the project already has, and lists at the end what it decided. | constitutional | `manual` |
+| HRN-57 | In *only talk* the conversation ends in one message: the requirements, the test cases and the scope, for one yes; a question still open sits on the case it changes, with both results. After it nothing is asked: the agent designs by `turystack-ux-pattern`, opens the skills of each part, repeats the patterns the project already has, and lists at the end what it decided. | constitutional | `manual` |
 | HRN-46 | Every action the feature brings is walked through its anatomy — permission, states, provider, event, consumers, impact, screen — each item proposed with the standard as its answer. The person refuses what they do not want; nobody has to remember one. | constitutional | `manual` |
 | HRN-22 | The test cases are written before any backend: one situation and one result each, from the docs, never from the code. *Building together*: in `.review/cases/<feature>.json`, when the screen exists; one with a choice in it is a `decision`, and what every screen does is a `default`, read and not asked. *Only talk*: on the task, by their text, and the one yes answers them. | constitutional | `manual` |
 | HRN-38 | A person validates by using the running screen, on the bar: they mark what is wrong and, in *building together*, answer every `decision` right or wrong, or add the one that is missing. A capture, a description or an agent's word is not a validation, and no agent writes `right`. | constitutional | `manual` |
@@ -47,7 +47,7 @@ screen     the confirmation gains the field and its error state
 ```
 
 Decisions nobody took are asked in rounds (`02-docs.md`). Two agents work here,
-on parts 1 and 2 of the delivery (`04-board.md`): Framer writes the contract and
+on parts 1 and 2 of the task (`04-board.md`), over the whole scope: Framer writes the contract and
 the mocks, and Finisher the screen, first with no contract and then on the SDK
 generated from it.
 When `@turystack/react-ui` lacks a piece, the screen is solved with what exists
@@ -98,26 +98,25 @@ Casos de teste
   1. pedido pago, cancelo → fica cancelado e o estoque volta
   2. pedido enviado, cancelo → recusa e diz por quê
   3. dois cancelamentos ao mesmo tempo → um passa, o outro recusa
-Entregas, nesta ordem
-  T-12  Cancelar um pedido pago   contrato, tela, backend, E2E
-  T-13  Estornar o valor pago     contrato, backend
+Tarefa
+  T-12  Cancelar e estornar um pedido pago   contrato, código e, no fim, E2E
 
 Falta uma resposta sua, e ela muda o caso 4
   4. pedido pago com cupom, cancelo → o cupom volta a valer
      Se não: o cupom fica usado, e a SALES-8 (nova) diz isso.
      → Recomendo que volte: quem cancelou não usou o desconto.
 
-Recomendo começar pela T-12: o estorno depende dela. Posso ir até o fim?
+É uma tarefa só: contrato, pedaços com seus testes e, no fim, o E2E. Posso ir até o fim?
 "Sim" aceita também o caso 4 como está.
 ```
 
 The case with the question is written by the recommendation, so the yes covers it;
 the other answer changes that case, its requirement and nothing else, and only those
-come back. A question that would change the deliveries is not left for here: it
+come back. A question that would change the scope is not left for here: it
 is asked in a round before. When each id is written on its page:
 `turystack-product-discovery` › `DSC-13`.
 
-The yes goes to `approvedBy` and `approvedAt` of every delivery in it. A
+The yes goes to `approvedBy` and `approvedAt` of the task. A
 correction changes the message, not the mode. At the end the person gets the
 screen, running, and what the agent decided on the way, a line each.
 
@@ -153,7 +152,7 @@ conversation, and are written on the task (`04-board.md`).
 ## The yes
 
 When no mark is open and every decision is right, the screen is validated. In
-*building together* the list of deliveries goes in the same message, for the same
+*building together* the scope goes in the same message, for the same
 yes (`04-board.md`). The agent commits the state the person saw, when they let it commit, and records name,
 date and commit. From there the contract — the entity schemas, each
 `*.controller.contract.ts`, the API's `contract.ts` and `openapi/` — and the

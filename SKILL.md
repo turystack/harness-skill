@@ -1,6 +1,6 @@
 ---
 name: "turystack-harness"
-description: "The session's entry point in a Turystack product — open it FIRST, before any other skill, on every request in a Turystack repository: 'implement', 'add', 'create a screen', 'fix', 'this button should be blue', 'there is a bug', 'cobrança', 'corrige', 'ajusta a tela', 'nova funcionalidade', a new project, an approved prototype, a Figma or a briefing, a system that already exists, marks left on the review bar, an audit, or a request for a review. It asks one question — what changes? — and the answer is the path: the product (for a feature the person picks once how to take part, building together or only talk, then turystack-product-discovery, one yes, and each delivery is built in up to five parts: contract, frontend without contract, backend, frontend, screen E2E), only the look or the words (straight on the screen, checked on the bar), or only the code (a defect or a technical change, straight, with the test or measure that proves it). It says which path it took and why in its first message, so the person can correct it. The session is Foreman and hands the work to at most two main agents at a time, Framer on the contract and the backend and Finisher on the screens, with Architect before them, Commissioner on the E2E and Certifier running turystack-code-review once after every delivery. It owns the board's laws (BRD): the shape of a delivery and its parts, its cases, its one approval, its statuses and what makes it done. turystack-proof-mode runs a task and proves it; the pattern skills say how the code is written; turystack-blueprint says how the docs is written."
+description: "The session's entry point in a Turystack product — open it FIRST, before any other skill, on every request in a Turystack repository: 'implement', 'add', 'create a screen', 'fix', 'this button should be blue', 'there is a bug', 'cobrança', 'corrige', 'ajusta a tela', 'nova funcionalidade', a new project, an approved prototype, a Figma or a briefing, a system that already exists, marks left on the review bar, an audit, or a request for a review. It asks one question — what changes? — and the answer is the path: the product (for a feature the person picks once how to take part, building together or only talk, then turystack-product-discovery, one yes, and the whole scope is one main task, never cut into releases, with its subtasks in three phases: the whole contract, the pieces of the implementation with the unit tests of what changed, the whole E2E with its proofs), only the look or the words (straight on the screen, checked on the bar), or only the code (a defect or a technical change, straight, with the test or measure that proves it). It says which path it took and why in its first message, so the person can correct it. The session is Foreman and hands the work to two agents, Framer on the contract and the backend and Finisher on the screens, and adds more in parallel, each on a different place, while the machine is healthy, with Architect before them, Commissioner on the E2E and Certifier running turystack-code-review once at the end. It owns the board's laws (BRD): the shape of a task and its parts, its cases, its one approval, its statuses and what makes it done. turystack-proof-mode runs a task and proves it; the pattern skills say how the code is written; turystack-blueprint says how the docs is written."
 ---
 
 # turystack-harness
@@ -10,7 +10,7 @@ and the answer is the path.
 
 | What changes | Path | Ends when |
 |---|---|---|
-| **The product** — a rule, a screen, a field, who may do what | a feature: the person picks the mode, then `turystack-product-discovery` → one yes → the deliveries, part by part. A small change: docs, contract and screen → the person validates → one flat task | the tasks are delivered |
+| **The product** — a rule, a screen, a field, who may do what | a feature: the person picks the mode, then `turystack-product-discovery` → one yes → one main task, its subtasks in three phases: the contract, the pieces, the proof. A small change: docs, contract and screen → the person validates → one flat task | the scope is delivered |
 | **Only the look or the words** — a colour, a space, a label | straight on the screen | the person approves it on the bar |
 | **Only the code** — a defect, a slow read, a refactor | straight, with the test or the measure that proves it | the proof is green |
 
@@ -42,17 +42,17 @@ flowchart TD
   M -- only talk --> K2[Architect · discovery<br/>problem · cases · requirements<br/>three questions at a time]
 
   K1 --> D[Docs · contract · mocked screen<br/>change together in the conversation<br/>parts 1 and 2]
-  D --> B{The person on the bar<br/>screen · test cases · deliveries<br/>one yes}
+  D --> B{The person on the bar<br/>screen · test cases · scope<br/>one yes}
   B -- mark · wrong · missing --> D
   B -- right, a small change --> T[One flat task<br/>the agent of the area]
-  K2 --> Y{One message<br/>requirements · test cases · deliveries<br/>one yes}
+  K2 --> Y{One message<br/>requirements · test cases · scope<br/>one yes}
 
-  subgraph X[One delivery · one task, up to five parts · two main agents]
-    P1[1 Contract<br/>Framer]
+  subgraph X[One scope · one main task · its subtasks]
+    P1[1 The whole contract<br/>Framer]
     P2[2 Frontend without contract<br/>Finisher]
-    P3[3 Backend and its API E2E<br/>Framer]
-    P4[4 Frontend<br/>Finisher]
-    P5[5 Screen E2E<br/>Commissioner]
+    P3[3 Pieces of the backend<br/>one place each · unit tests<br/>Framer, more when the machine allows]
+    P4[4 Pieces of the screens<br/>one place each · unit tests<br/>Finisher, more when the machine allows]
+    P5[5 The whole E2E, once, with its proofs<br/>API · browser · simulators<br/>Commissioner]
     P1 --> P3
     P1 --> P4
     P2 --> P4
@@ -72,7 +72,7 @@ flowchart TD
   VB -- approved --> G
   C --> G
 
-  G --> R[Certifier · code review<br/>once per delivery · clean context]
+  G --> R[Certifier · code review<br/>once · clean context]
   R -- finding proved --> O[The agent of the part fixes it<br/>only the fix is read again]
   O --> R
   R -- clean --> E([Delivered])
@@ -104,7 +104,7 @@ flowchart TD
 
 | Agent | Part |
 |---|---|
-| **Foreman** | the session: talks to the person, hands out the work, the contract first and alone (`HRN-59`), writes no code |
+| **Foreman** | the session: talks to the person, hands out the work, the whole contract first (`HRN-59`), watches the machine and adds agents (`HRN-58`), writes no code |
 | **Architect** | product: the conversation, the requirements, the open decisions |
 | **Mason** | data |
 | **Framer** | leads the contract and the backend; domain |
@@ -112,19 +112,19 @@ flowchart TD
 | **Inspector** | security |
 | **Surveyor** | contract |
 | **Finisher** | leads the screens |
-| **Commissioner** | the screen E2E |
+| **Commissioner** | every E2E, API and screens, when all the code is written |
 | **Certifier** | the closing review |
 
-Mason, Plumber, Inspector and Surveyor work apart only when the person accepted
-more subagents; without them, Framer does their part. What each one opens, and what closes its part, is in `05-implementation.md`.
+Mason, Plumber, Inspector and Surveyor work apart when Foreman adds agents;
+without them, Framer does their part. What each one opens, and what closes its part, is in `05-implementation.md`.
 `turystack-proof status` shows who is working now, and on what.
 
 ## What a person does, and nothing else
 
 1. Corrects the path, when the first message got it wrong.
-2. Picks the mode of a feature, and whether to use more subagents, once.
+2. Picks the mode of a feature, once.
 3. Decides what nobody decided, asked in rounds with a recommendation.
-4. Says one yes to the requirements, the test cases and the deliveries.
+4. Says one yes to the requirements, the test cases and the scope.
 5. Uses the screen and marks it: before the backend in *building together*, at
    the end in *only talk*.
 6. In *building together*, decides when the contract has to change after that.

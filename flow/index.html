@@ -79,15 +79,15 @@
     <tr class="you"><td>Choose how</td><td><strong>Building together:</strong> the contract and the screen are born in the conversation, and you validate them before the backend. <strong>Only talk:</strong> you decide the requirements and see the screen ready at the end. The agent recommends one.</td><td>Kept on each delivery: <code>gate:delivery-parts</code></td></tr>
     <tr class="you"><td>Understand</td><td>With Architect. For a new feature, or a change that reaches far: what the problem is, why it happens, and the cases that usually appear only in the code. At most three questions at a time, and a suggestion of how the screens start.</td><td>The rules it decides go to the docs, each with its id</td></tr>
     <tr class="you"><td>Decide</td><td>Questions come together, each with a recommended answer. A “yes” accepts it.</td><td>What nobody decided stays marked in the docs, never guessed</td></tr>
-    <tr class="you"><td>Say yes, once</td><td>One message: the requirements, the test cases and the deliveries in order. Building together, it comes after you used the screen on made-up data, marked it and answered its cases on the bar.</td><td><code>gate:plan-approved</code> · <code>gate:cases-approved</code></td></tr>
-    <tr><td>Build</td><td>Each delivery has up to five parts: contract, frontend without contract, backend, frontend, E2E of the screens. The contract comes first and alone. Framer leads the backend and Finisher the screens, side by side.</td><td>Each part opens on the green gates of the one before: <code>gate:delivery-parts</code></td></tr>
+    <tr class="you"><td>Say yes, once</td><td>One message: the requirements, the test cases and the scope, which is one task. Building together, it comes after you used the screen on made-up data, marked it and answered its cases on the bar.</td><td><code>gate:plan-approved</code> · <code>gate:cases-approved</code></td></tr>
+    <tr><td>Build</td><td>The whole contract first. Then the whole implementation, backend and screens side by side, with the unit tests of what changed. Then every E2E, once, with its proofs. The scope is one main task; its subtasks are the contract, the pieces and the proof.</td><td>Each part opens on the green gates of the one before: <code>gate:delivery-parts</code></td></tr>
     <tr><td>Review</td><td>Certifier, who did not write it, reads the whole delivery once, and reports only what can be shown to go wrong.</td><td><code>gate:delivery-reviewed</code></td></tr>
     <tr class="you"><td>See it</td><td>Only talk: you validate the screen now, running on the real API, and read what the agent decided on the way.</td><td>No delivery ends without it: <code>gate:plan-approved</code></td></tr>
   </table>
   </div>
 
   <h2>Who does it</h2>
-  <p>You talk to Foreman. A feature uses two main agents, a small change only the agent of its area.</p>
+  <p>You talk to Foreman. A feature starts with two agents and gets more, each on a different place, while your machine is healthy. A small change uses only the agent of its area.</p>
   <div class="scroll">
   <table>
     <tr><th>Agent</th><th>Part</th></tr>
@@ -95,8 +95,8 @@
     <tr><td>Architect</td><td>Product: the idea, the requirements, the open decisions, each with a recommendation.</td></tr>
     <tr><td>Framer</td><td>Leads the contract and the backend</td></tr>
     <tr><td>Finisher</td><td>Leads the screens</td></tr>
-    <tr><td>Commissioner</td><td>E2E of the screens</td></tr>
-    <tr><td>Mason, Plumber, Inspector, Surveyor</td><td>Data, routes and events, security, contract. They work apart only if you accept more agents.</td></tr>
+    <tr><td>Commissioner</td><td>Every E2E, when all the code is written</td></tr>
+    <tr><td>Mason, Plumber, Inspector, Surveyor</td><td>Data, routes and events, security, contract. They work apart when the machine has room for more agents.</td></tr>
     <tr><td>Certifier</td><td>The closing review. Never who built it.</td></tr>
   </table>
   </div>
@@ -131,17 +131,17 @@ flowchart TD
   M -- only talk --> K2[Architect · discovery<br/>problem · cases · requirements<br/>three questions at a time]
 
   K1 --> D[Docs · contract · mocked screen<br/>change together in the conversation<br/>parts 1 and 2]
-  D --> B{The person on the bar<br/>screen · test cases · deliveries<br/>one yes}
+  D --> B{The person on the bar<br/>screen · test cases · scope<br/>one yes}
   B -- mark · wrong · missing --> D
   B -- right, a small change --> T[One flat task<br/>the agent of the area]
-  K2 --> Y{One message<br/>requirements · test cases · deliveries<br/>one yes}
+  K2 --> Y{One message<br/>requirements · test cases · scope<br/>one yes}
 
-  subgraph X[One delivery · one task, up to five parts · two main agents]
-    P1[1 Contract<br/>Framer]
+  subgraph X[One scope · one main task · its subtasks]
+    P1[1 The whole contract<br/>Framer]
     P2[2 Frontend without contract<br/>Finisher]
-    P3[3 Backend and its API E2E<br/>Framer]
-    P4[4 Frontend<br/>Finisher]
-    P5[5 Screen E2E<br/>Commissioner]
+    P3[3 Pieces of the backend<br/>one place each · unit tests<br/>Framer, more when the machine allows]
+    P4[4 Pieces of the screens<br/>one place each · unit tests<br/>Finisher, more when the machine allows]
+    P5[5 The whole E2E, once, with its proofs<br/>API · browser · simulators<br/>Commissioner]
     P1 --> P3
     P1 --> P4
     P2 --> P4
@@ -161,7 +161,7 @@ flowchart TD
   VB -- approved --> G
   C --> G
 
-  G --> R[Certifier · code review<br/>once per delivery · clean context]
+  G --> R[Certifier · code review<br/>once · clean context]
   R -- finding proved --> O[The agent of the part fixes it<br/>only the fix is read again]
   O --> R
   R -- clean --> E([Delivered])

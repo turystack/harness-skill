@@ -16,7 +16,7 @@
 
 ## What it solves
 
-Harness skill — the session's entry point in a Turystack product. It asks one question, **what changes?**, and the answer is the path: the product (the person picks how to take part, says one yes, and each delivery is built part by part), only the look or the words (straight on the screen), or only the code (straight, with the test or the measure that proves it). The session, Foreman, hands the work to at most two main agents, each with the skill of its part open, and Certifier reviews every delivery once. It also owns the board's laws (`BRD`). Installed into `.claude/skills` and/or `.codex/skills` via the turystack CLI.
+Harness skill — the session's entry point in a Turystack product. It asks one question, **what changes?**, and the answer is the path: the product (the person picks how to take part, says one yes, and the whole scope is built as one task: contract, implementation, E2E), only the look or the words (straight on the screen), or only the code (straight, with the test or the measure that proves it). The session, Foreman, hands the work to at most two main agents, each with the skill of its part open, and Certifier reviews every delivery once. It also owns the board's laws (`BRD`). Installed into `.claude/skills` and/or `.codex/skills` via the turystack CLI.
 
 - **One question first:** what changes, the product, only the look or the words, or only the code.
 - **The problem before the solution:** a new feature goes through `turystack-product-discovery` first.
@@ -51,7 +51,7 @@ It lands as `turystack-harness` and is rewritten on every install: a project rea
 - [Docs — what the product does, decided by a person](02-docs.md)
 - [Design — docs, contract and screen, in the mode the person picked](03-design.md)
 - [Board — the deliveries, and the parts of each](04-board.md)
-- [Implementation — two main agents, one review per delivery](05-implementation.md)
+- [Implementation — one scope, three phases, one review](05-implementation.md)
 - [Catalog — which library answers a need](06-catalog.md)
 - [Skill manifest](SKILL.md)
 

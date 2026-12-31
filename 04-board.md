@@ -1,8 +1,9 @@
-# Board — the deliveries, and the parts of each
+# Board — one main task per scope, and its subtasks
 
 **Concept.** The board exists for planning. Its tasks come out of what is already
 decided — the docs, the cases, the conversation — each with the ids it satisfies
-and the cases that prove it. A delivery is one task with up to five parts; a small
+and the cases that prove it. An approved scope is one main task, divided into subtasks: the contract, the
+pieces, the proof; a small
 change is one flat task. The agent writes them; the person orders the list and
 approves it once. What the project already says is pointed at, never copied.
 
@@ -25,7 +26,7 @@ approves it once. What the project already says is pointed at, never copied.
 | BRD-8 | A person orders the list and approves it once: `approvedBy` and `approvedAt` on each, before any task on it starts. In *building together* parts 1 and 2 are the conversation, or part 4 when the delivery has no operation, and the approval comes before the others. A task added or changed later is approved again, alone; in *only talk* it is listed at the end instead. | constitutional | `gate:plan-approved` |
 | BRD-9 | Nothing is deleted. A task that no longer makes sense becomes `superseded` and names its successor; `done` is final, and a change to it is a new task; the history only grows. | constitutional | `gate:board-continuous` |
 | BRD-10 | A delivered task's report shows, for every phase its impact implies, evidence or `n/a` with the reason. | constitutional | `gate:phase-evidence` |
-| BRD-11 | A delivery is one task whose `subtasks` are the parts its impact asks for, in the order of the table below. A part starts after the ones before it are `done`, and is `done` only with a green report of its own gates, newer than its last start. A part that starts again opens the ones built on it. | constitutional | `gate:delivery-parts` |
+| BRD-11 | A main task is one approved scope, whole (`HRN-61`), and its `subtasks` are: one `contract`, the pieces of the implementation (`backend` and `frontend`, as many as the work has), one `e2e`, the last. A subtask has an `id`, `T-12.3`, a `title` in the product's words, and a piece has its `places`, the folders only it writes while others work. A piece starts after the contract is `done`; the proof, after every piece is. One is `done` only with a green report of its own gates, newer than its last start, and one that starts again opens the ones built on it. | constitutional | `gate:delivery-parts` |
 | BRD-12 | A delivery has the `mode` the person picked and the `size` the discovery gave it. A medium or large task, with parts or not, names in `discovery` the row of *Por que existe* the discovery wrote (`turystack-blueprint` › `DOC-21`). | constitutional | `gate:delivery-parts` |
 
 ## Where it lives
@@ -48,41 +49,43 @@ One file per task, so two people never write to the same one. In a merge:
 
 ## Cutting the work
 
-**One task per delivery**: what ships together and a person can check alone, such
-as an operation with its screen, or a few criteria that only make sense together.
+**What the person approved in one conversation is one main task** (`HRN-61`), with
+every operation, rule, screen and effect in it. A big scope means more pieces
+side by side, not more main tasks. A piece is cut by place, a domain, an app, a
+platform, small enough for one short agent, and never holds an E2E.
 
 | What there is | Task |
 |---|---|
-| an operation, with its screen, its rules and its effects | one delivery |
+| everything the person approved, one operation or fifty | one main task, with its subtasks |
 | a small change, or a rule alone | one flat task, with no `subtasks` |
 | an event, a routine | none: it goes in the impact of what needs it |
-| an operation made of others | its own delivery, after them, in `dependsOn` |
-| a change every domain reads | expand, then one per batch of callers, then contract, which depends on every batch |
-| a feature of many deliveries | the same `milestone` on each: a name, and nothing more |
+| an operation made of others | none: the same main task, in the same contract |
+| something the person asks for later | a new scope, so a new task; `dependsOn` when it needs this one |
 
 ## The parts of a delivery
 
 | # | `part` | Exists when the impact has | After | Leads | Its gates |
 |---|---|---|---|---|---|
 | 1 | `contract` | operations | — | Framer | typecheck, structure |
-| 2 | `frontend-draft`, the frontend without contract | screens and operations | — | Finisher | typecheck, structure |
-| 3 | `backend`, with its API E2E | data, operations, effects or a schedule | 1 | Framer | typecheck, structure, tests, API E2E |
-| 4 | `frontend`, complete | screens | 1, 2 | Finisher | typecheck, structure, tests |
-| 5 | `e2e`, of the screens | screens | 3, 4 | Commissioner | E2E |
+| 2 | `frontend-draft`, the frontend without contract | screens and operations, in *building together* | — | Finisher | typecheck, structure |
+| 3 | `backend`, one or more pieces | data, operations, effects or a schedule | 1 | Framer | typecheck, structure, tests |
+| 4 | `frontend`, one or more pieces | screens | 1, 2 | Finisher | typecheck, structure, tests |
+| 5 | `e2e`, of the API and of the screens, with the proofs | operations, effects, a schedule or screens | 3, 4 | Commissioner | E2E |
 
 *After* is the order inside the delivery. What another one holds, by `dependsOn`,
 is `HRN-59` (`05-implementation.md`): never parts 1 and 2.
 
 ```bash
-turystack-proof run --task T-12 --part backend   # writes reports/T-12/backend.json
+turystack-proof run --task T-12 --part T-12.2   # one piece, only its places: writes reports/T-12/2.json
 ```
 
-Part 4 is code only: a typecheck or a build, the structure and the unit and
-component tests. The browser, the simulator and the emulator belong to part 5,
-opened once, when the code of every screen it validates is written (`HRN-18`).
+Parts 3 and 4 are code only, and run at the same time: a typecheck or a build, the
+structure and the tests of what changed. Every E2E, the browser, the simulator
+and the emulator belong to part 5, opened once, when all the code of the scope is
+written (`HRN-18`).
 
-It reads only the part's side of the tree, so the code the other agent is writing
-does not hold it. On the finished delivery every rung runs once, on what
+It reads only the places of the piece, so the code another agent is writing does
+not hold it. On the finished delivery every rung runs once, on what
 the delivery changed and what depends on it (`turystack-proof-mode` › `DLV-6`).
 
 A task covers as many ids as it proves, written one by one or as a range,
@@ -111,12 +114,14 @@ reads. Put first what is most likely to be wrong.
   "mode": "talk", "size": "medium", "milestone": "Pedidos",
   "discovery": "blueprint/content/domains/sales/index.mdx#Cancelar um pedido",
   "subtasks": [
-    { "part": "contract", "status": "done",
+    { "id": "T-12.1", "part": "contract", "title": "O contrato", "status": "done",
       "startedAt": "2026-10-20T13:00:00.000Z", "doneAt": "2026-10-20T13:20:00.000Z" },
-    { "part": "frontend-draft", "status": "doing", "startedAt": "2026-10-20T13:00:00.000Z" },
-    { "part": "backend", "status": "doing", "startedAt": "2026-10-20T13:21:00.000Z" },
-    { "part": "frontend", "status": "open" },
-    { "part": "e2e", "status": "open" }
+    { "id": "T-12.2", "part": "backend", "title": "Cancelar o pedido", "places": ["domains/sales", "apps/api/src"],
+      "status": "doing", "startedAt": "2026-10-20T13:21:00.000Z" },
+    { "id": "T-12.3", "part": "frontend", "title": "O pedido no console", "places": ["apps/console"],
+      "status": "doing", "startedAt": "2026-10-20T13:21:00.000Z" },
+    { "id": "T-12.4", "part": "frontend", "title": "O pedido no celular", "places": ["apps/store/ios"], "status": "open" },
+    { "id": "T-12.5", "part": "e2e", "title": "E2E e provas", "status": "open" }
   ],
   "intent": "O operador cancela um pedido pago e os itens voltam ao estoque.",
   "touches": {
@@ -152,6 +157,8 @@ reads. Put first what is most likely to be wrong.
 }
 ```
 
+- `id`, `title` and `places` are owed when a part has several items. A new piece
+  goes after the others, before the proof: in the middle it would change their ids.
 - `mode` is `together` or `talk`; `size` is `small`, `medium` or `large`. A flat
   task has no `mode`, and no `size` when it is small.
 - `run-event` moves the parts and their task to `doing` (`05-implementation.md`);
@@ -180,21 +187,23 @@ reads. Put first what is most likely to be wrong.
 
 ## The list, in front of the person
 
-One message: the deliveries in the proposed order, a line each, with what the
-person has not read yet and a recommendation. In *only talk* it is the one message
+One message: the whole scope as one task, a line for each thing it delivers, with
+what the person has not read yet and a recommendation. In *only talk* it is the one message
 of `03-design.md`. In *building together* it comes with the validated screen:
 
 ```text
-Cancelar pedido — 2 entregas, nesta ordem. Os casos da tela você já respondeu.
+T-12  Cancelar e estornar um pedido pago. Os casos da tela você já respondeu.
 
-1. T-12  Cancelar um pedido pago   SALES-4, SALES-AC-3   contrato e tela prontos; faltam backend e E2E
-         + sem tela: dois cancelamentos ao mesmo tempo, um passa e o outro recusa
-2. T-13  Estornar o valor pago     SALES-7               contrato e backend
+- Cancelar um pedido pago   SALES-4, SALES-AC-3
+  + sem tela: dois cancelamentos ao mesmo tempo, um passa e o outro recusa
+- Estornar o valor pago     SALES-7
 
-Recomendo esta ordem: o estorno depende do cancelamento. Com o seu sim eu começo.
+T-12.1 contrato · T-12.2 pedidos e estorno · T-12.3 console · T-12.4 E2E e provas
+
+Com o seu sim eu começo.
 ```
 
-The yes goes to `approvedBy` and `approvedAt` of both.
+The yes goes to `approvedBy` and `approvedAt` of the task.
 
 ## Changing it
 
@@ -217,8 +226,9 @@ npx --package @turystack/proof-mode-gates@^3.0.0 turystack-proof structure \
 - Tasks from the look of the screens instead of the ids of the docs (`HRN-16`).
 - Copying a case of the bar, or its answer, into the task (`BRD-5`, `BRD-6`).
 - A pending or wrong case in a task (`BRD-6`).
-- A part cut in two, a sixth part, or one delivery cut by layer into several
-  tasks (`BRD-11`).
+- A scope cut into several main tasks: by layer, by operation, by release or by
+  size (`HRN-61`).
+- A second contract, a second proof, or an E2E inside a piece (`BRD-11`).
 - Asking for an approval per task, or for the plan and the cases apart
   (`BRD-8`).
 - Naming a class, a path or a hook in a task (`BRD-7`).
