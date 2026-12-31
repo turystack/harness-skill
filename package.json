@@ -3,7 +3,7 @@
 	"name": "@turystack/harness",
 	"description": "Harness skill — the session's entry point in a Turystack product: it asks what changes — the product, only the look or the words, or only the code — and takes that path, hands each part of the work to one agent with its skill open, and calls one review per delivery. It owns the board's laws; the board lives in .board, at the root of the repository. Installed into .claude/skills and/or .codex/skills via the turystack CLI.",
 	"private": false,
-	"version": "1.6.0",
+	"version": "1.7.0",
 	"packageManager": "pnpm@10.12.3",
 	"sideEffects": false,
 	"publishConfig": {
